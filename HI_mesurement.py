@@ -15,9 +15,9 @@ if not os.path.exists(output_dir):
     os.makedirs(output_dir)
 
 # Define parameters
-threshold = 80  # Pixel intensity threshold
-eps1, min_samples1 = 25, 15  # Parameters for the first DBSCAN
-eps2, min_samples2 = 1, 1    # Parameters for the second DBSCAN
+threshold = 110  # Pixel intensity threshold
+eps1, min_samples1 = 15, 25  # Parameters for the first DBSCAN
+eps2, min_samples2 = 1, 5    # Parameters for the second DBSCAN
 
 # Store analysis results for all images
 results = []
