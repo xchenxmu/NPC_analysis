@@ -15,7 +15,7 @@ image_array = np.array(image)
 print("Image shape:", image_array.shape)
 
 # 2. Extract data points (non-background pixels)
-threshold = 70
+threshold = 110
 data_points = np.column_stack(np.where(image_array > threshold))
 print("Number of data points:", data_points.shape[0])
 
@@ -74,7 +74,7 @@ for k, col in zip(clusters.keys(), colors2):
     points = clusters[k]
 
     # Second round of DBSCAN
-    db2 = DBSCAN(eps=1, min_samples=1).fit(points)
+    db2 = DBSCAN(eps=1, min_samples=5).fit(points)
     labels2 = db2.labels_
 
     nup_centroids_per_npc[k] = []
