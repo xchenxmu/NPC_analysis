@@ -67,7 +67,7 @@ def visualize_and_save(data_points, labels, image, image_name, save_path, circle
 
     print(f"Visualization saved to {save_file}")
 
-def process_images_in_folder(folder_path, save_path, threshold=70):
+def process_images_in_folder(folder_path, save_path, threshold=110):
     """Batch process all images in the folder and save results to CSV."""
     if not os.path.exists(save_path):
         os.makedirs(save_path)
@@ -88,7 +88,7 @@ def process_images_in_folder(folder_path, save_path, threshold=70):
                 data_points = convert_im_to_point_cloud(image, threshold)
 
                 # Perform clustering
-                db = DBSCAN(eps=1, min_samples=1).fit(data_points)
+                db = DBSCAN(eps=1, min_samples=5).fit(data_points)
                 labels = db.labels_
 
                 # Calculate original centroids
